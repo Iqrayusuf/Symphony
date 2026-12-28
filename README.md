@@ -1,29 +1,33 @@
-🎵 Symphony – Online Music Store Platform
+# Symphony: Online Music Store
 
-Symphony is a full-stack web application built using **Java Servlets**, **Apache Tomcat**, and **MySQL**, designed to serve as a comprehensive platform for music enthusiasts. It enables users to browse, purchase, rent, and manage a variety of music-related products with ease.
+A Java web application for a music store, with separate areas for customers, artists, music and payments.
 
----
+**Built with:** Java Servlets, JSP, MySQL, Apache Tomcat, HTML/CSS
 
- 🚀 Features
+## Features
 
-- 🔍 **Music Catalog Search** – Browse and search songs, albums, and instruments.
-- 💽 **Secure Music Purchase** – Buy songs and albums through a secure system.
-- 🎻 **Instrument Rentals** – Rent musical instruments and studio equipment.
-- 🛒 **E-Commerce Functionality** – Add to cart, checkout, and payment simulation.
-- 🔐 **User Authentication** – Secure login and session management.
-- ⚙️ **Admin Portal** – Manage products, users, and inventory.
-- 📊 **Transaction Management** – View and track past orders and rental history.
+- **Customers:** register, log in, update and delete an account
+- **Artists:** register, log in, update and delete a profile
+- **Music:** upload, view, update and delete tracks
+- **Payments:** add, view, update and delete payment records
 
----
+## Structure
 
- 🛠️ Tech Stack
+```
+OOP/src/main/java/com/customer   customer accounts
+OOP/src/main/java/com/artist     artist accounts
+OOP/src/main/java/com/music      music catalogue
+OOP/src/main/java/com/payment    payment records
+OOP/src/main/webapp              JSP pages
+```
 
-| Layer              | Technology           |
-|-------------------|----------------------|
-| Backend           | Java Servlets        |
-| Server            | Apache Tomcat        |
-| Database          | MySQL                |
-| Frontend          | JSP, HTML/CSS        |
-| Build/Deployment  | Eclipse IDE, WAR File |
+## Run it
 
+1. Import the `OOP` folder into Eclipse as a Dynamic Web Project with Tomcat 9.
+2. Create the MySQL databases `musicstore` and `musicdb`, with tables that match the model classes. No SQL script is included.
+3. Set your own database username and password in the `DBConnect` classes, `DBConnectionManager.java` and `updateDelete.java`.
+4. Run the project on the server.
 
+## What I'd improve
+
+This was an early coursework project. Some of the SQL, including the artist login, is built by joining strings, which allows SQL injection, and passwords are stored as plain text. Today I'd use `PreparedStatement` everywhere and hash the passwords.
